@@ -17,3 +17,4 @@ assets/img/devlewa.jpg
 
 # Admin panel private data when run locally (leads, password, history)
 .data/
+content/site.live.json
