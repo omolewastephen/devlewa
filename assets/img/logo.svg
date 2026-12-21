@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 88" role="img" aria-labelledby="t">
+  <title id="t">Dev Lewa</title>
+  <!-- Mark: curly brackets around a screen of coloured tiles, one colour per kind of work -->
+  <g fill="none" stroke="#05070c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 3 C10 3 9 7 9 13 V28 C9 33 7 35 3 36 C7 37 9 39 9 44 V59 C9 65 10 69 17 69"/>
+    <path d="M107 3 C114 3 115 7 115 13 V28 C115 33 117 35 121 36 C117 37 115 39 115 44 V59 C115 65 114 69 107 69"/>
+  </g>
+  <rect x="24" y="4" width="16" height="16" rx="3" fill="#ff9f0a"/>
+  <rect x="44" y="4" width="16" height="16" rx="3" fill="#2997ff"/>
+  <rect x="64" y="4" width="16" height="16" rx="3" fill="#30d158"/>
+  <rect x="84" y="4" width="16" height="16" rx="3" fill="#ffd60a"/>
+  <rect x="24" y="24" width="16" height="16" rx="3" fill="#2997ff"/>
+  <rect x="44" y="24" width="16" height="16" rx="3" fill="#30d158"/>
+  <rect x="64" y="24" width="16" height="16" rx="3" fill="#ffd60a"/>
+  <rect x="84" y="24" width="16" height="16" rx="3" fill="#bf5af2"/>
+  <rect x="24" y="44" width="36" height="20" rx="3" fill="#ff375f"/>
+  <rect x="64" y="44" width="36" height="20" rx="3" fill="#ff9f0a"/>
+  <path d="M55 68 H69 L71 77 H53 Z" fill="#05070c"/>
+  <rect x="41" y="77" width="42" height="7" rx="3.5" fill="#05070c"/>
+  <!-- Wordmark -->
+  <g fill="#05070c" font-family="'Mona Sans', 'Helvetica Neue', Arial, sans-serif" font-weight="700" letter-spacing="-1">
+    <text x="134" y="40" font-size="50">DEV</text>
+    <text x="134" y="84" font-size="50">LEWA</text>
+  </g>
+</svg>

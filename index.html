@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev. Lewa</title>
+<meta name="claude:search" content="Colourful scroll-driven portfolio of a software engineer in Lagos who is also a US restoration estimator. Scrolling lifts a phone showing a real watch store website and a laptop beside it, then a floor plan sketches itself and fills a sample restoration estimate for water, fire, mold, cleanup, contents or rebuild; below are a sideways service reel, a project builder that writes a WhatsApp message, a chat demo inside a phone, a process line that draws itself and falling letter balls. Also a developer portfolio, Xactimate estimator profile or freelancer site.">
+<meta name="description" content="Dev. Lewa is a software engineer in Lagos building web, mobile, product, SEO and AI software, and a multi-discipline estimator for the US restoration industry: rebuild, water mitigation, structural cleanup, mold, fire and contents.">
+<meta name="theme-color" content="#05070c">
+<meta property="og:title" content="Dev. Lewa, software engineer">
+<meta property="og:description" content="Software that ships and restoration estimates that hold up, from one person.">
+<meta property="og:url" content="https://devlewa.online/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mona-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/work/oddwrist-mobile.webp" as="image">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Line drawings for the service cards -->
+<svg class="defs" aria-hidden="true" focusable="false">
+
+  <!-- Interface icons: Lucide (lucide.dev, ISC licence), one family, 24px grid, stroke set in CSS -->
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <!-- The logo mark: brackets and stand take the text colour; the tiles are the service colours -->
+  <symbol id="logo-mark" viewBox="0 0 124 88">
+    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 3 C10 3 9 7 9 13 V28 C9 33 7 35 3 36 C7 37 9 39 9 44 V59 C9 65 10 69 17 69"/>
+      <path d="M107 3 C114 3 115 7 115 13 V28 C115 33 117 35 121 36 C117 37 115 39 115 44 V59 C115 65 114 69 107 69"/>
+    </g>
+    <rect x="24" y="4" width="16" height="16" rx="3" fill="#ff9f0a"/><rect x="44" y="4" width="16" height="16" rx="3" fill="#2997ff"/>
+    <rect x="64" y="4" width="16" height="16" rx="3" fill="#30d158"/><rect x="84" y="4" width="16" height="16" rx="3" fill="#ffd60a"/>
+    <rect x="24" y="24" width="16" height="16" rx="3" fill="#2997ff"/><rect x="44" y="24" width="16" height="16" rx="3" fill="#30d158"/>
+    <rect x="64" y="24" width="16" height="16" rx="3" fill="#ffd60a"/><rect x="84" y="24" width="16" height="16" rx="3" fill="#bf5af2"/>
+    <rect x="24" y="44" width="36" height="20" rx="3" fill="#ff375f"/><rect x="64" y="44" width="36" height="20" rx="3" fill="#ff9f0a"/>
+    <path d="M55 68 H69 L71 77 H53 Z" fill="currentColor"/><rect x="41" y="77" width="42" height="7" rx="3.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="s-web" viewBox="0 0 330 232">
+    <rect x="1" y="1" width="318" height="218" rx="14" class="d-sheet"/>
+    <path d="M2 15 A13 13 0 0 1 15 2 H305 A13 13 0 0 1 318 15 V34 H2Z" class="d-raised"/>
+    <circle cx="20" cy="18" r="4" class="d-line"/><circle cx="34" cy="18" r="4" class="d-line"/><circle cx="48" cy="18" r="4" class="d-line"/>
+    <rect x="76" y="10" width="190" height="16" rx="8" class="d-page"/>
+    <rect x="22" y="54" width="168" height="14" rx="4" class="d-ink"/>
+    <rect x="22" y="76" width="128" height="8" rx="4" class="d-line"/>
+    <rect x="22" y="90" width="148" height="8" rx="4" class="d-line"/>
+    <rect x="22" y="110" width="72" height="22" rx="11" class="d-key"/>
+    <rect x="206" y="50" width="94" height="82" rx="10" class="d-raised"/>
+    <rect x="22" y="152" width="86" height="50" rx="10" class="d-raised"/>
+    <rect x="118" y="152" width="86" height="50" rx="10" class="d-raised"/>
+    <rect x="214" y="152" width="86" height="50" rx="10" class="d-raised"/>
+  </symbol>
+  <symbol id="s-seo" viewBox="0 0 330 182">
+    <rect x="1" y="1" width="318" height="168" rx="14" class="d-sheet"/>
+    <rect x="16" y="16" width="288" height="30" rx="15" class="d-page"/>
+    <circle cx="35" cy="31" r="6" class="d-glass"/><path d="M39.5 35.5 L45 41" class="d-glass"/>
+    <rect x="16" y="62" width="90" height="6" rx="3" class="d-line"/>
+    <rect x="16" y="74" width="210" height="12" rx="4" class="d-key"/>
+    <rect x="16" y="94" width="262" height="6" rx="3" class="d-line"/>
+    <rect x="16" y="106" width="226" height="6" rx="3" class="d-line"/>
+    <rect x="16" y="128" width="80" height="6" rx="3" class="d-line"/>
+    <rect x="16" y="140" width="180" height="10" rx="4" class="d-raised"/>
+  </symbol>
+  <symbol id="s-prod" viewBox="0 0 250 182">
+    <rect x="1" y="1" width="238" height="168" rx="14" class="d-sheet"/>
+    <rect x="14" y="14" width="90" height="10" rx="4" class="d-ink"/>
+    <rect x="14" y="36" width="62" height="122" rx="8" class="d-raised"/>
+    <rect x="89" y="36" width="62" height="122" rx="8" class="d-raised"/>
+    <rect x="164" y="36" width="62" height="122" rx="8" class="d-raised"/>
+    <rect x="20" y="44" width="50" height="24" rx="6" class="d-page"/>
+    <rect x="20" y="74" width="50" height="24" rx="6" class="d-page"/>
+    <rect x="95" y="44" width="50" height="24" rx="6" class="d-key"/>
+    <rect x="170" y="44" width="50" height="24" rx="6" class="d-page"/>
+    <path d="M182 56 l5 5 l10 -10" class="d-tick"/>
+  </symbol>
+  <symbol id="s-mob" viewBox="0 0 160 302">
+    <rect width="150" height="290" rx="30" class="d-body"/>
+    <rect x="7" y="7" width="136" height="276" rx="24" class="d-page"/>
+    <rect x="55" y="16" width="40" height="10" rx="5" class="d-body"/>
+    <rect x="18" y="42" width="70" height="10" rx="4" class="d-ink"/>
+    <rect x="18" y="62" width="114" height="78" rx="14" class="d-key"/>
+    <circle cx="30" cy="164" r="9" class="d-raised"/><rect x="46" y="158" width="70" height="6" rx="3" class="d-line"/>
+    <circle cx="30" cy="194" r="9" class="d-raised"/><rect x="46" y="188" width="70" height="6" rx="3" class="d-line"/>
+    <circle cx="30" cy="224" r="9" class="d-raised"/><rect x="46" y="218" width="70" height="6" rx="3" class="d-line"/>
+  </symbol>
+  <symbol id="s-est" viewBox="0 0 330 232">
+    <rect x="1" y="1" width="318" height="218" rx="14" class="d-sheet"/>
+    <path d="M22 22 H178 V196 H22 Z M98 22 V92 M98 124 V196 M98 124 H178" class="d-glass"/>
+    <rect x="30" y="140" width="60" height="48" rx="3" class="d-key" opacity=".35"/>
+    <rect x="196" y="26" width="104" height="10" rx="4" class="d-ink"/>
+    <rect x="196" y="50" width="104" height="8" rx="4" class="d-line"/>
+    <rect x="196" y="68" width="84" height="8" rx="4" class="d-line"/>
+    <rect x="196" y="86" width="96" height="8" rx="4" class="d-line"/>
+    <rect x="196" y="104" width="70" height="8" rx="4" class="d-line"/>
+    <rect x="196" y="164" width="104" height="30" rx="15" class="d-key"/>
+  </symbol>
+  <symbol id="s-ai" viewBox="0 0 340 182">
+    <rect x="1" y="1" width="328" height="168" rx="14" class="d-sheet"/>
+    <rect x="150" y="26" width="164" height="34" rx="17" class="d-key"/>
+    <rect x="16" y="76" width="232" height="54" rx="18" class="d-raised"/>
+    <rect x="32" y="92" width="170" height="7" rx="3.5" class="d-line"/>
+    <rect x="32" y="107" width="120" height="7" rx="3.5" class="d-line"/>
+    <rect x="16" y="140" width="64" height="20" rx="10" class="d-raised"/>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Dev Lewa, back to top"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo-word" aria-hidden="true">DEV<br>LEWA</span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <nav aria-label="Main" id="menu">
+      <a href="#services"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Services</a>
+      <a href="#estimating"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg>Estimating</a>
+      <a href="#ask"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Ask</a>
+      <a href="#process"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>Process</a>
+      <a href="#about"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>About</a>
+    </nav>
+    <p class="nav-time"><time id="nav-time">--:--</time> in Lagos</p>
+    <a class="pill small" href="#build">Start a project<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. The scroll moment: a phone rises showing the real oddwrist.com, the site scrolls as the story is told, a laptop joins it -->
+<section class="stage hero dark" id="top" aria-labelledby="hero-h">
+  <div class="pin">
+    <div class="hero-copy" id="hero-copy">
+      <h1 id="hero-h">Software that ships. Estimates that <em class="serif">hold</em>.</h1>
+      <p class="hero-sub">I’m Lewa: a software engineer in Lagos, and a multi-discipline estimator for the US restoration industry. Two trades, one habit: get every detail down before anything gets built.</p>
+      <p class="hint" aria-hidden="true"><span class="hint-line"></span>Scroll to see the work</p>
+    </div>
+
+    <div class="glow" id="glow" aria-hidden="true"></div>
+    <div class="rig" id="rig" aria-hidden="true">
+      <div class="laptop" id="laptop">
+        <div class="lid">
+          <div class="lap-screen"><img src="assets/img/work/oddwrist-desktop.webp" alt="" width="1280" height="808" decoding="async"></div>
+        </div>
+        <div class="base"></div>
+      </div>
+
+      <div class="phone hero-phone" id="phone">
+        <div class="island"></div>
+        <div class="screen site-screen">
+          <div class="sbar"><span>9:41</span><span class="sig"></span></div>
+          <div class="site"><img id="site-shot" src="assets/img/work/oddwrist-mobile.webp" alt="" width="390" height="1580" decoding="async"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter" id="chapter" aria-live="polite">
+      <p class="ch-count" aria-hidden="true"><span id="ch-n">1</span> of 4, built for oddwrist.com</p>
+      <h2 class="ch-title" id="ch-title">Web development</h2>
+      <p class="ch-body" id="ch-body"></p>
+      <div class="ch-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="finale" id="finale">
+      <h2>One engineer. Every screen a store lives on.</h2>
+      <p class="fine">That’s the real <a href="https://oddwrist.com">oddwrist.com</a>, a luxury watch store I built, on a phone and a laptop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Statement: words light up as you read -->
+<section class="statement sun" aria-label="About my work">
+  <p class="words" id="words">I work in two trades that punish the same mistake: a missed detail. In software I build the whole thing, from the screen someone taps to the search result that brought them there. In restoration I sketch every room, log every reading and write every line item, so the estimate holds up when the adjuster reads it.</p>
+</section>
+
+<!-- 3. Estimating: a floor plan sketches itself, the damage is marked, the estimate fills in -->
+<section class="stage est dark" id="estimating" aria-labelledby="est-h">
+  <div class="pin est-pin">
+    <div class="est-copy">
+      <h2 id="est-h">Estimates that <em class="serif">hold up</em>.</h2>
+      <p class="est-sub">Multi-discipline estimating for US restoration contractors, from the first sketch to the last line item.</p>
+      <div class="disc" id="disc" role="group" aria-label="Choose a loss type"></div>
+      <p class="route-count" aria-hidden="true">Step <span id="est-n">1</span> of 4</p>
+      <div class="step est-step" aria-live="polite"><h3 id="est-title">Sketch</h3><p id="est-body"></p><p class="est-tool" id="est-tool"></p></div>
+      <div class="ch-bars" id="est-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="bench" id="bench" aria-hidden="true">
+      <div class="bench-head"><b id="bench-type">Water mitigation</b><span>Sample job, not a real claim</span></div>
+      <svg class="plan" id="plan" viewBox="0 0 600 360">
+        <g id="damage"></g>
+        <path class="wall" pathLength="1" d="M20 20 H580 V340 H20 Z"/>
+        <path class="wall" pathLength="1" d="M260 20 V150 M260 190 V340"/>
+        <path class="wall" pathLength="1" d="M260 200 H380 M420 200 H580"/>
+        <path class="wall" pathLength="1" d="M460 200 V250 M460 290 V340"/>
+        <path class="swing" d="M260 150 A40 40 0 0 0 220 190 M380 200 A40 40 0 0 1 420 160 M460 250 A40 40 0 0 1 500 290"/>
+        <g class="room"><text x="140" y="172" text-anchor="middle">Living room</text><text class="dim" x="140" y="192" text-anchor="middle">14′ × 18′</text></g>
+        <g class="room"><text x="420" y="102" text-anchor="middle">Kitchen</text><text class="dim" x="420" y="122" text-anchor="middle">13′ × 10′</text></g>
+        <g class="room"><text x="360" y="262" text-anchor="middle">Bedroom</text><text class="dim" x="360" y="282" text-anchor="middle">12′ × 11′</text></g>
+        <g class="room"><text x="520" y="312" text-anchor="middle">Bath</text><text class="dim" x="520" y="330" text-anchor="middle">8′ × 11′</text></g>
+        <g id="points"></g>
+      </svg>
+      <ol class="sheet" id="sheet"></ol>
+      <div class="bench-foot"><span id="bench-count">0 line items</span><span class="ready">Ready for review</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Disciplines and tools -->
+<section class="restore light" id="restoration" aria-labelledby="restore-h">
+  <div class="wrap">
+    <h2 id="restore-h" data-reveal>Six disciplines, one <em class="serif">estimator</em>.</h2>
+    <p class="lead" data-reveal style="--i:1">Every loss a US restoration contractor writes, written by the same person, so the mitigation, cleanup and rebuild estimates agree with each other.</p>
+    <ul class="disciplines">
+      <li data-reveal style="--d:var(--pink)"><h3>Rebuild</h3><p>Putting the structure back: drywall, flooring, cabinets, paint and trim, scoped to match what was there.</p></li>
+      <li data-reveal style="--i:1;--d:var(--blue)"><h3>Water mitigation</h3><p>Extraction, tear-out and drying equipment, backed by moisture readings and drying logs.</p></li>
+      <li data-reveal style="--i:2;--d:var(--yellow)"><h3>Structural cleanup</h3><p>Debris removal, cleaning and sanitising the structure after a loss.</p></li>
+      <li data-reveal style="--d:var(--green)"><h3>Mold remediation</h3><p>Containment, HEPA filtration, removal and cleaning, scoped to the protocol.</p></li>
+      <li data-reveal style="--i:1;--d:var(--orange)"><h3>Fire</h3><p>Soot and smoke cleaning, odour control and the work that follows a fire.</p></li>
+      <li data-reveal style="--i:2;--d:var(--purple)"><h3>Contents</h3><p>Pack-out, cleaning, storage and inventory of everything that can be saved, and listing what can’t.</p></li>
+    </ul>
+    <div class="tools" data-reveal>
+      <h3>Software I estimate in</h3>
+      <ul class="chips">
+        <li>Xactimate</li><li>MICA / Mitigate</li><li>Fire N Ice</li><li>Estimate US</li><li>Encircle</li><li>DocuSketch</li><li>Sketching</li>
+      </ul>
+      <p class="consult">I also consult for restoration companies across the US on estimating, documentation and how a job moves from the first call to the final invoice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Where the two trades meet -->
+<section class="meet mintband" id="meet" aria-labelledby="meet-h">
+  <div class="wrap">
+    <h2 id="meet-h" data-reveal>Where the two <em class="serif">meet</em>.</h2>
+    <p class="lead" data-reveal style="--i:1">I know restoration from the estimator’s chair, so software I build for restoration companies starts from how the work really runs.</p>
+    <ul class="meet-grid">
+      <li data-k="web" data-reveal><span class="tag">Web and SEO</span><h3>Get the call</h3><p>Websites and local SEO built so a homeowner searching at 2 a.m. for water damage help finds you.</p></li>
+      <li data-k="mobile" data-reveal style="--i:1"><span class="tag">Mobile apps</span><h3>Document the job</h3><p>Field apps for intake, photos, moisture readings and signatures, all kept with the job.</p></li>
+      <li data-k="ai" data-reveal style="--i:2"><span class="tag">AI engineering</span><h3>Draft the scope</h3><p>AI that turns field notes and photos into a first-draft scope for an estimator to check.</p></li>
+    </ul>
+    <a class="pill big" href="#build" data-reveal>Talk about a restoration project<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- 6. Sideways reel of services -->
+<section class="stage reel light" id="services" aria-labelledby="svc-h">
+  <div class="pin reel-pin">
+    <div class="reel-intro">
+      <h2 id="svc-h">Six ways to work together.</h2>
+      <p class="reel-sub">Pick the ones you need with <span class="plus-inline" aria-hidden="true">+</span> and they’ll be waiting in your project below.</p>
+      <p class="reel-count" aria-hidden="true"><span id="reel-n">1</span> of 6 <span class="bar"><span id="reel-bar"></span></span></p>
+    </div>
+    <ol class="rtrack" id="reel-track"></ol>
+  </div>
+</section>
+
+<!-- 7. Project builder -->
+<section class="build light" id="build" aria-labelledby="build-h">
+  <div class="wrap">
+    <h2 id="build-h" data-reveal>Build your project.</h2>
+    <p class="lead" data-reveal style="--i:1">Software or an estimate, three quick choices, then send it to me on WhatsApp. Nothing is sent until you press the button.</p>
+    <div class="build-grid">
+      <form class="choices" id="choices" onsubmit="return false">
+        <fieldset data-reveal>
+          <legend>What do you need?</legend>
+          <p class="hint-s">Choose as many as you like.</p>
+          <div class="opts" id="opt-need"></div>
+        </fieldset>
+        <fieldset data-reveal>
+          <legend>Where is it today?</legend>
+          <div class="opts" id="opt-stage"></div>
+        </fieldset>
+        <fieldset data-reveal>
+          <legend>When would you like to start?</legend>
+          <div class="opts" id="opt-when"></div>
+        </fieldset>
+        <div class="field" data-reveal>
+          <label for="note">Anything else? <span>Optional</span></label>
+          <textarea id="note" rows="3" maxlength="400" placeholder="A link, a deadline, who it’s for"></textarea>
+        </div>
+      </form>
+
+      <aside class="summary" aria-labelledby="sum-h">
+        <div class="sum-card dark">
+          <h3 id="sum-h">Your project</h3>
+          <ul class="sum-list" id="sum-list"></ul>
+          <p class="sum-empty" id="sum-empty">Pick what you need and it will appear here.</p>
+          <div class="sum-msg">
+            <p class="sum-label">Your message</p>
+            <p class="msg-preview" id="msg-preview"></p>
+          </div>
+          <a class="pill big wa" id="send" href="https://wa.me/2349132223179"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Send on WhatsApp</a>
+          <button type="button" class="pill ghost" id="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy message</button>
+          <p class="sum-note" id="copy-note" role="status"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Ask: a scripted assistant in a phone -->
+<section class="ask light lav" id="ask" aria-labelledby="ask-h">
+  <div class="wrap ask-grid">
+    <div class="ask-copy">
+      <h2 id="ask-h" data-reveal>Ask my assistant.</h2>
+      <p class="lead" data-reveal style="--i:1">A small, scripted example of the assistants I build for businesses. Theirs answer from the company’s own documents and data, at any hour. This one only knows about me.</p>
+      <p class="fine" data-reveal style="--i:2">Scripted demo. Nothing you type leaves this page.</p>
+    </div>
+    <div class="phone chat-phone">
+      <div class="island"></div>
+      <div class="screen chat">
+        <div class="sbar"><span>9:41</span><span class="sig"></span></div>
+        <div class="chat-head"><span class="avatar">DL</span><b>Lewa’s assistant</b><small>Usually answers in a second</small></div>
+        <div class="log" id="log" role="log" aria-live="polite" data-lenis-prevent></div>
+        <div class="sugg" id="sugg" data-lenis-prevent></div>
+        <form class="ask-form" id="ask-form" autocomplete="off">
+          <label class="sr" for="q">Your question</label>
+          <input id="q" name="q" type="text" maxlength="200" enterkeyhint="send" placeholder="Message">
+          <button type="submit" class="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Process: a line that draws itself -->
+<section class="stage route dark" id="process" aria-labelledby="proc-h">
+  <div class="pin route-pin">
+    <div class="route-copy">
+      <h2 id="proc-h">How a software project runs.</h2>
+      <p class="route-count" aria-hidden="true">Step <span id="step-n">1</span> of 5</p>
+      <div class="step" aria-live="polite"><h3 id="step-title">Discover</h3><p id="step-body"></p></div>
+      <div class="ch-bars" id="step-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <svg class="route-svg" viewBox="0 0 1200 520" role="img" aria-label="A line drawn through five steps: discover, design, build, launch, improve.">
+      <path class="ghost" d="M40 420 C 200 420, 220 150, 380 170 S 560 420, 720 360 S 900 110, 1040 140 S 1160 260, 1160 260"/>
+      <path class="ink" id="route-ink" pathLength="1" d="M40 420 C 200 420, 220 150, 380 170 S 560 420, 720 360 S 900 110, 1040 140 S 1160 260, 1160 260"/>
+      <g id="route-nodes"></g>
+      <g class="rider" id="rider"><circle r="16" class="halo"/><circle r="6" class="dot"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 10. About -->
+<section class="about light" id="about" aria-labelledby="about-h">
+  <div class="wrap about-grid">
+    <div class="mono" data-reveal><img src="assets/img/devlewa.webp" width="760" height="950" alt="Portrait of Dev. Lewa"></div>
+    <div>
+      <h2 id="about-h" data-reveal>About.</h2>
+      <p class="lead" data-reveal style="--i:1">I got hooked on the web in secondary school and have been writing code since 2011. I studied computer science from OND to BSc. School taught me the theory, and I taught myself to build. Today I do two jobs properly: I build software for founders and businesses, and I write restoration estimates for a US contractor, a full working day on US time.</p>
+      <p data-reveal style="--i:2">You brief me, and I do the work myself. No hand-offs.</p>
+      <dl class="spec" data-reveal style="--i:3">
+        <div><dt><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Based in</dt><dd>Lagos, Nigeria</dd></div>
+        <div><dt><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Writing code</dt><dd>Since 2011, self-taught as a builder</dd></div>
+        <div><dt><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>Studied</dt><dd>Computer science: BSc, Ahmadu Bello University (2025). HND, Federal Polytechnic Ilaro (2021). OND, The Polytechnic, Ibadan (2016).</dd></div>
+        <div><dt><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg>Builds</dt><dd>Web and mobile apps, products, SEO and AI features</dd></div>
+        <div><dt><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg>Estimates for</dt><dd>PuroClean of North Portland, Oregon: rebuild, water mitigation, structural cleanup, mold, fire and contents</dd></div>
+        <div><dt><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>US hours</dt><dd>8 hours a day on US time</dd></div>
+        <div><dt><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Reach me</dt><dd><a href="https://wa.me/2349132223179">WhatsApp, +234 913 222 3179</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Close -->
+<section class="close pinkband" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="fit-box"><h2 class="wordmark" id="close-h">Let’s build it.</h2></div>
+    <div class="close-row">
+      <p class="lead">Tell me what you’re building or what needs estimating. A sentence or two is enough, and I’ll reply with questions and a sensible first step.</p>
+      <div class="close-actions">
+        <a class="pill big" href="https://wa.me/2349132223179"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Message me on WhatsApp</a>
+        <a class="pill ghost" href="mailto:hello@devlewa.online"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>hello@devlewa.online</a>
+        <button type="button" class="pill ghost" id="share"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Share this site</button>
+      </div>
+    </div>
+    <p class="sum-note" id="share-note" role="status"></p>
+    <ul class="social" id="social"></ul>
+  </div>
+</section>
+
+<!-- 12. Thanks: the letters drop in as balls -->
+<section class="thanks dark" id="thanks" aria-labelledby="thanks-h">
+  <h2 class="sr" id="thanks-h">Thank you for scrolling.</h2>
+  <div class="pit" id="pit">
+    <canvas id="balls" aria-hidden="true"></canvas>
+  </div>
+  <div class="wrap thanks-row">
+    <p class="fine" id="pit-hint">Grab a letter and throw it, or tap one to make it jump.</p>
+    <button type="button" class="pill ghost small" id="redrop"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg>Drop them again</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot dark">
+  <div class="wrap foot-row">
+    <p>© <span id="year">2026</span> Dev. Lewa. Built by hand in Lagos.</p>
+    <p>It’s <time id="foot-time">--:--</time> here<span id="diff"></span>.</p>
+    <p><a href="#top">Back to top<svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></p>
+  </div>
+</footer>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/thanks.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

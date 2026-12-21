@@ -1,0 +1,16 @@
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local Claude settings and any secrets
+.claude/settings.local.json
+.env
+*.pem
+*.key
+
+# Test pages and original uploads kept out of the live site
+_*.html
+assets/img/devlewa.jpg
