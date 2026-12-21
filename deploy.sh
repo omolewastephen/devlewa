@@ -43,5 +43,6 @@ count=$(printf '%s\n' $files | wc -l | tr -d ' ')
 echo "Deploying $(git rev-parse --short HEAD) to $HOST:$REMOTE ($count files)"
 if [ "${1:-}" = "--dry" ]; then cat "$batch"; exit 0; fi
 
-sftp -q -b "$batch" -o BatchMode=yes "$HOST" > /dev/null
+# Existing folders make "-mkdir" report "Failure"; that is expected, so hide just those lines.
+sftp -q -b "$batch" -o BatchMode=yes "$HOST" > /dev/null 2> >(grep -v '^remote mkdir' >&2)
 echo "Done: https://devlewa.online"
