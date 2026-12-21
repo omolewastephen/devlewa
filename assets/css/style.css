@@ -359,6 +359,10 @@ legend + .opts { margin-top: var(--s4); }
 .social:empty { display: none; }
 .social a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; color: var(--mute); }
 .social a:hover { color: var(--fg); }
+.social a { gap: 6px; }
+.social .handle { font-weight: 400; }
+.social .i { transition: transform 200ms var(--out); }
+.social a:hover .i { transform: translate(2px, -2px); }
 
 /* 10. Thanks: letter balls (ink letters on each fill, lowest 5.72) */
 .thanks { padding: 0 0 var(--s7) !important; border-top: 1px solid var(--line); }

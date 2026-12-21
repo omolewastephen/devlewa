@@ -90,7 +90,13 @@
   ];
 
   // Add a URL to show a link; empty ones stay hidden.
-  const SOCIAL = [["GitHub", ""], ["LinkedIn", ""], ["X", ""], ["Instagram", ""]];
+  // [name, url, handle]; an empty url hides the link
+  const SOCIAL = [
+    ["GitHub", "https://github.com/omolewastephen", "@omolewastephen"],
+    ["LinkedIn", "", ""],
+    ["X", "https://x.com/official__lewa", "@official__lewa"],
+    ["Instagram", "https://www.instagram.com/official_lewa/", "@official_lewa"],
+  ];
 
   /* =========================================================
      Engine: one rAF loop, Lenis advanced first
@@ -597,7 +603,7 @@
   document.fonts?.ready.then(fit);
   new ResizeObserver(fit).observe(mark.parentElement);
 
-  $("social").innerHTML = SOCIAL.filter(([, u]) => u).map(([n, u]) => `<li><a href="${u}" rel="me">${n}</a></li>`).join("");
+  $("social").innerHTML = SOCIAL.filter(([, u]) => u).map(([n, u, h]) => `<li><a href="${u}" rel="me noopener" target="_blank">${n}<span class="handle">${h}</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>`).join("");
   $("share").addEventListener("click", async () => {
     const data = { title: "Dev. Lewa, software engineer", text: "Web, mobile, product, SEO and AI, from one engineer in Lagos.", url: "https://devlewa.online/" };
     try {
