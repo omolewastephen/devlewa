@@ -1,0 +1,6 @@
+# Keep LF everywhere so files match the server byte for byte
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.woff2 binary
