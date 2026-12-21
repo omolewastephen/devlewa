@@ -10,93 +10,41 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hover = matchMedia("(hover: hover)").matches;
   const narrow = () => innerWidth <= 900;
-  const WA = "2349132223179";
-
   /* =========================================================
-     Content
+     Content: from assets/js/content.js, which the admin panel writes.
+     Drawings, colours and floor-plan geometry stay here, keyed by id.
      ========================================================= */
+  const S = window.SITE;
+  const h = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+  const WA = String(S.contact.whatsapp).replace(/\D/g, "");
 
-  // Five kinds of work. id, card title, card text, who it suits, drawing, viewBox, phrase for the message
-  const SERVICES = [
-    ["product", "Product development", "Turning an idea into a first version people can use, then making it better: scope, user flows, prototypes, the build and what comes after launch.", "For founders with an idea, a spreadsheet or a half-built app.", "s-prod", "0 0 250 182", "product development"],
-    ["web", "Web development", "Fast websites and web apps, from company sites and online stores to dashboards and internal tools, built for phones first.", "For businesses that sell, book or serve customers online.", "s-web", "0 0 330 232", "a web app or website"],
-    ["mobile", "Mobile apps", "Apps for iOS and Android with login, payments, notifications and offline states handled, taken all the way through the app stores.", "For products people use every day, away from a desk.", "s-mob", "0 0 160 302", "a mobile app"],
-    ["seo", "SEO", "SEO built in from the start: page speed, clean structure, sitemaps and structured data, so search engines read every page properly.", "For sites that need visitors without paying for ads.", "s-seo", "0 0 330 182", "SEO"],
-    ["ai", "AI engineering", "Assistants that answer from your own documents and data, document processing, and automations wired into the tools you already use.", "For teams answering the same questions every day.", "s-ai", "0 0 340 182", "AI features"],
-    ["est", "Restoration estimating", "Multi-discipline estimates for US restoration: rebuild, water mitigation, structural cleanup, mold remediation, fire and contents, plus consulting on how your team estimates.", "For contractors and restoration companies across the US.", "s-est", "0 0 330 232", "a restoration estimate"]
-  ];
-
-  // Hero chapters: what was built for oddwrist.com, each under the service it belongs to (service id, title, text)
-  const CHAPTERS = [
-    ["web", "Web development", "A custom WordPress theme and core plugin for oddwrist.com, a luxury watch store, built for phones first."],
-    ["product", "Product development", "Checkout with Paystack, and redesigned My Account and order-tracking pages, so buyers can follow their watch without asking."],
-    ["ai", "Automation", "Order confirmation, delivery thank-you and a 24-hour follow-up email send themselves through Brevo. Nobody sends them by hand."],
-    ["seo", "SEO", "An engineered XML sitemap and a full SEO clean-up, so search engines can read every watch in the store."]
-  ];
-
-  const STEPS = [
-    ["Discover", "We agree what problem the product solves, for whom, and what to build first."],
-    ["Design", "Flows and screens you can click through before any code is written."],
-    ["Build", "Working software in short rounds, with a preview you can try along the way."],
-    ["Launch", "Release to the web or the app stores, with SEO and analytics checked."],
-    ["Improve", "Fix, measure and add what real users ask for."]
-  ];
-
-  const STAGES = [
-    ["idea", "Just an idea", "Nothing built yet"],
-    ["designs", "Designs or a plan", "Sketches, screens or a brief"],
-    ["live", "A live product", "It exists and needs work"],
-    ["job", "A job to estimate", "A loss, a claim or a scope to review"]
-  ];
-  const WHEN = [
-    ["now", "This month", "Ready to start"],
-    ["soon", "In the next three months", "Planning ahead"],
-    ["exploring", "Just exploring", "Getting a feel for it"]
-  ];
+  // Card drawing and its viewBox for each service id
+  const ART = {
+    product: ["s-prod", "0 0 250 182"], web: ["s-web", "0 0 330 232"], mobile: ["s-mob", "0 0 160 302"],
+    seo: ["s-seo", "0 0 330 182"], ai: ["s-ai", "0 0 340 182"], est: ["s-est", "0 0 330 232"]
+  };
+  // id, card title, card text, who it suits, drawing, viewBox, phrase for the message
+  const SERVICES = S.services.map((s) => [s.id, s.name, s.text, s.fit, ...(ART[s.id] || ART.web), s.phrase]);
+  const CHAPTERS = S.hero.chapters.map((c) => [c.service, c.title, c.text]);
+  const STEPS = S.process.map((s) => [s.title, s.text]);
+  const STAGES = S.builder.stages.map((s, i) => ["st" + i, s.title, s.small]);
+  const WHEN = S.builder.when.map((s, i) => ["wh" + i, s.title, s.small]);
 
   // Estimating stage. Areas are [x, y, w, h] on the 600 × 360 plan; points are [x, y, label].
-  // Scope lines are typical items for each loss type, with sample quantities. No prices: this is not a real claim.
-  const LOSSES = [
-    ["water", "Water mitigation", "water",
-      [[262, 22, 316, 176], [22, 196, 236, 142]],
-      [[300, 62, "32%"], [512, 172, "41%"], [56, 300, "28%"], [196, 236, "19%"]],
-      [["Extract water from carpeted floor", "312 SF"], ["Tear out wet drywall, 2′ flood cut", "64 LF"], ["Remove wet carpet pad", "312 SF"], ["Apply antimicrobial agent", "312 SF"], ["Air movers, per 24 hours", "6 × 3 days"], ["Dehumidifier, large, per 24 hours", "2 × 3 days"], ["Moisture readings and monitoring", "3 days"]]],
-    ["fire", "Fire", "fire",
-      [[262, 22, 316, 176], [262, 202, 196, 136]],
-      [[520, 58, "Char"], [330, 230, "Smoke"], [150, 90, "Soot"]],
-      [["Remove charred drywall and insulation", "96 SF"], ["Clean soot from walls and ceiling", "640 SF"], ["Seal smoke-stained surfaces", "640 SF"], ["Hydroxyl generator, per 24 hours", "2 × 3 days"], ["Thermal fog deodorization", "1,760 CF"], ["Clean and deodorize HVAC", "1 EA"], ["Board up kitchen window", "1 EA"]]],
-    ["mold", "Mold remediation", "mold",
-      [[462, 202, 116, 136]],
-      [[478, 228, "Growth"], [478, 296, "Vanity wall"]],
-      [["Containment: poly walls and zipper door", "1 EA"], ["Negative air machine, per 24 hours", "1 × 4 days"], ["Remove mold-affected drywall", "48 SF"], ["HEPA vacuum all surfaces", "220 SF"], ["Apply antimicrobial agent", "220 SF"], ["Post-remediation clearance test", "1 EA"]]],
-    ["cleanup", "Structural cleanup", "clean",
-      [[22, 22, 236, 316], [262, 22, 316, 176]],
-      [[90, 70, "Debris"], [200, 290, "Debris"], [500, 150, "Silt line"]],
-      [["Haul debris, per pickup load", "2 EA"], ["Remove and bag loose debris", "8 HR"], ["Clean structural framing", "420 SF"], ["HEPA vacuum floors and walls", "720 SF"], ["Sanitize surfaces", "720 SF"], ["Dumpster, 20 yard", "1 EA"]]],
-    ["contents", "Contents", "contents",
-      [],
-      [[80, 76, "Sofa"], [200, 270, "TV and stand"], [320, 236, "Bed"], [420, 300, "Dresser"], [330, 58, "Dishes, 6 boxes"]],
-      [["Inventory and photograph contents", "3 rooms"], ["Pack-out, medium box", "24 EA"], ["Move furniture out to storage", "6 EA"], ["Clean electronics", "3 EA"], ["Storage vault, per month", "2 EA"], ["Pack-back and reset", "3 rooms"]]],
-    ["rebuild", "Rebuild", "rebuild",
-      [[262, 22, 316, 176], [22, 196, 236, 142]],
-      [[420, 60, "New cabinets"], [140, 300, "New flooring"]],
-      [["Hang, tape and finish drywall", "128 SF"], ["Texture drywall to match", "128 SF"], ["Paint walls, two coats", "860 SF"], ["Base cabinets, install", "14 LF"], ["Baseboard, install", "64 LF"], ["Carpet and pad, install", "312 SF"], ["Final cleaning, construction", "830 SF"]]]
-  ];
-  const EST_STEPS = [
-    ["Sketch", "Every room measured and drawn: walls, openings and ceiling height. Quantities come from the sketch, not a guess.", "DocuSketch, Xactimate sketch"],
-    ["Document", "Photos, readings and notes for every affected area, tied to the room they came from.", "Encircle, MICA / Mitigate"],
-    ["Scope", "Every line item the job needs, nothing padded and nothing missed, priced in the platform the job calls for.", "Xactimate, Fire N Ice, Estimate US"],
-    ["Deliver", "A clean estimate with its sketch and photo report, ready for the adjuster or the homeowner.", "Ready for review"]
-  ];
+  // Scope lines come from the content: typical items with sample quantities, no prices, not a real claim.
+  const PLAN = {
+    water: ["water", [[262, 22, 316, 176], [22, 196, 236, 142]], [[300, 62, "32%"], [512, 172, "41%"], [56, 300, "28%"], [196, 236, "19%"]]],
+    fire: ["fire", [[262, 22, 316, 176], [262, 202, 196, 136]], [[520, 58, "Char"], [330, 230, "Smoke"], [150, 90, "Soot"]]],
+    mold: ["mold", [[462, 202, 116, 136]], [[478, 228, "Growth"], [478, 296, "Vanity wall"]]],
+    cleanup: ["clean", [[22, 22, 236, 316], [262, 22, 316, 176]], [[90, 70, "Debris"], [200, 290, "Debris"], [500, 150, "Silt line"]]],
+    contents: ["contents", [], [[80, 76, "Sofa"], [200, 270, "TV and stand"], [320, 236, "Bed"], [420, 300, "Dresser"], [330, 58, "Dishes, 6 boxes"]]],
+    rebuild: ["rebuild", [[262, 22, 316, 176], [22, 196, 236, 142]], [[420, 60, "New cabinets"], [140, 300, "New flooring"]]]
+  };
+  const LOSSES = S.estimating.losses.map((l) => [l.id, l.name, ...(PLAN[l.id] || PLAN.rebuild), l.items.map((it) => [it.text, it.qty])]);
+  const EST_STEPS = S.estimating.steps.map((s) => [s.title, s.text, s.tools]);
 
-  // Add a URL to show a link; empty ones stay hidden.
   // [name, url, handle]; an empty url hides the link
-  const SOCIAL = [
-    ["GitHub", "https://github.com/omolewastephen", "@omolewastephen"],
-    ["LinkedIn", "", ""],
-    ["X", "https://x.com/official__lewa", "@official__lewa"],
-    ["Instagram", "https://www.instagram.com/official_lewa/", "@official_lewa"],
-  ];
+  const SOCIAL = S.contact.socials.map((s) => [s.name, s.url, s.handle]);
 
   /* =========================================================
      Engine: one rAF loop, Lenis advanced first
@@ -275,7 +223,7 @@
      ========================================================= */
   const words = $("words");
   const wordList = words.textContent.trim().split(/\s+/);
-  words.innerHTML = wordList.map((w) => `<span>${w}</span> `).join("");
+  words.innerHTML = wordList.map((w) => `<span>${h(w)}</span> `).join("");
   const wordEls = [...words.children];
   let litNow = -1;
   if (calm) wordEls.forEach((w) => w.classList.add("lit"));
@@ -300,7 +248,7 @@
   const walls = [...plan.querySelectorAll(".wall")];
   const damage = $("damage"), points = $("points"), discBox = $("disc");
   const estBox = $("est-title").parentElement, estBars = [...$("est-bars").children];
-  discBox.innerHTML = LOSSES.map(([id, name], i) => `<button type="button" data-l="${id}" aria-pressed="${i === 0}">${name}</button>`).join("");
+  discBox.innerHTML = LOSSES.map(([id, name], i) => `<button type="button" data-l="${h(id)}" aria-pressed="${i === 0}">${h(name)}</button>`).join("");
   let loss = LOSSES[0], estP = 0, estStep = -1;
   const svgNS = "http://www.w3.org/2000/svg";
   const drawLoss = () => {
@@ -308,8 +256,8 @@
     $("bench-type").textContent = name;
     damage.innerHTML = areas.map(([x, y, w, h]) => `<rect class="area t-${tone}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`).join("")
       + (tone === "mold" ? '<rect class="contain" x="452" y="194" width="134" height="152" rx="6"/>' : "");
-    points.innerHTML = pts.map(([x, y, label], i) => `<g class="pt t-${tone}" style="--i:${i}"><circle cx="${x}" cy="${y}" r="7"/><text x="${x + 12}" y="${y + 4}">${label}</text></g>`).join("");
-    sheet.innerHTML = lines.map(([what, qty], i) => `<li><i>${String(i + 1).padStart(2, "0")}</i><span>${what}</span><b>${qty}</b></li>`).join("");
+    points.innerHTML = pts.map(([x, y, label], i) => `<g class="pt t-${tone}" style="--i:${i}"><circle cx="${x}" cy="${y}" r="7"/><text x="${x + 12}" y="${y + 4}">${h(label)}</text></g>`).join("");
+    sheet.innerHTML = lines.map(([what, qty], i) => `<li><i>${String(i + 1).padStart(2, "0")}</i><span>${h(what)}</span><b>${h(qty)}</b></li>`).join("");
     renderEst(true);
   };
   const renderEst = (force) => {
@@ -353,11 +301,11 @@
     <li class="card" id="svc-${id}" data-k="${id}">
       <div class="card-in">
         <div class="art"><svg viewBox="${vb}" class="${sym === "s-mob" ? "tall" : ""}" aria-hidden="true"><use href="#${sym}"/></svg></div>
-        <h3>${name}</h3>
-        <p>${what}</p>
+        <h3>${h(name)}</h3>
+        <p>${h(what)}</p>
         <div class="card-foot">
-          <span>${fit}</span>
-          <button type="button" class="plus" data-k="${id}" aria-pressed="false" aria-label="Add ${name} to your project">
+          <span>${h(fit)}</span>
+          <button type="button" class="plus" data-k="${id}" aria-pressed="false" aria-label="Add ${h(name)} to your project">
             <svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>
           </button>
         </div>
@@ -400,15 +348,16 @@
      4. Project builder (synced with the reel's + buttons)
      ========================================================= */
   const opt = (type, name, [id, title, small]) =>
-    `<label class="opt"${name === "need" ? ` data-k="${id}"` : ""}><input type="${type}" name="${name}" id="${name}-${id}" value="${id}"><span><b>${title}</b><small>${small}</small></span></label>`;
+    `<label class="opt"${name === "need" ? ` data-k="${id}"` : ""}><input type="${type}" name="${name}" id="${name}-${id}" value="${id}"><span><b>${h(title)}</b><small>${h(small)}</small></span></label>`;
   $("opt-need").innerHTML = SERVICES.map(([id, name, , fit]) => opt("checkbox", "need", [id, name, fit])).join("");
   $("opt-stage").innerHTML = STAGES.map((s) => opt("radio", "stage", s)).join("");
   $("opt-when").innerHTML = WHEN.map((s) => opt("radio", "when", s)).join("");
 
   const form = $("choices"), note = $("note"), list = $("sum-list"), empty = $("sum-empty");
+  const who = $("lead-name"), reach = $("lead-contact");
   const preview = $("msg-preview"), send = $("send");
   const joinList = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-  let message = "";
+  let message = "", brief = {};
 
   const update = () => {
     const need = SERVICES.filter(([id]) => $("need-" + id).checked);
@@ -426,21 +375,26 @@
       ...(when ? [[when[1], "Start"]] : [])
     ];
     const prev = [...list.children].map((li) => li.dataset.k);
-    list.innerHTML = items.map(([t, tag]) => `<li data-k="${t}"${prev.includes(t) ? ' style="animation:none"' : ""}>${t}${tag ? `<small>${tag}</small>` : ""}</li>`).join("");
+    list.innerHTML = items.map(([t, tag]) => `<li data-k="${h(t)}"${prev.includes(t) ? ' style="animation:none"' : ""}>${h(t)}${tag ? `<small>${h(tag)}</small>` : ""}</li>`).join("");
     empty.hidden = items.length > 0;
 
-    const lines = ["Hi Lewa, I found your site."];
+    const lines = [S.builder.greeting];
     if (need.length) lines.push(`I need help with ${joinList(need.map((s) => s[6]))}.`);
     if (stage) lines.push(`Where it is today: ${stage[1].toLowerCase()}.`);
     if (when) lines.push(`I’d like to start: ${when[1].toLowerCase()}.`);
     if (note.value.trim()) lines.push(note.value.trim());
     if (lines.length === 1) lines.push("I’d like to talk about a project.");
+    const sign = [who.value.trim(), reach.value.trim()].filter(Boolean).join(", ");
+    if (sign) lines.push(`— ${sign}`);
+    brief = { need: need.map((x) => x[1]), stage: stage ? stage[1] : "", when: when ? when[1] : "" };
     message = lines.join("\n");
     preview.textContent = message;
     send.href = `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
   };
   form.addEventListener("change", update);
   note.addEventListener("input", update);
+  who.addEventListener("input", update);
+  reach.addEventListener("input", update);
   track.addEventListener("click", (e) => {
     const b = e.target.closest(".plus");
     if (!b) return;
@@ -450,8 +404,22 @@
   });
   update();
 
+  // Save the brief as a lead in the admin panel when it is sent or copied. One lead per visit:
+  // sending again updates it. The WhatsApp link opens either way.
+  const cid = (Math.random().toString(36).slice(2, 10) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "");
+  const saveLead = (channel) => {
+    if (!S.leadUrl) return;
+    const body = JSON.stringify({ cid, channel, ...brief, note: note.value.trim(), name: who.value.trim(), contact: reach.value.trim(), message, website: $("lead-web").value });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(S.leadUrl, new Blob([body], { type: "application/json" }))))
+        fetch(S.leadUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+    } catch {}
+  };
+  send.addEventListener("click", () => saveLead("whatsapp"));
+
   const flash = (el, text) => { el.textContent = text; clearTimeout(el._t); el._t = setTimeout(() => (el.textContent = ""), 2600); };
   $("copy").addEventListener("click", async () => {
+    saveLead("copy");
     try { await navigator.clipboard.writeText(message); flash($("copy-note"), "Copied. Paste it into WhatsApp or an email."); }
     catch { flash($("copy-note"), "Couldn’t copy here. Select the message above instead."); }
   });
@@ -479,23 +447,16 @@
      ========================================================= */
   const log = $("log"), askForm = $("ask-form"), q = $("q"), sendBtn = askForm.querySelector(".send");
   const wa = (label) => ({ link: label, href: `https://wa.me/${WA}` });
-  const REPLIES = [
-    [/\b(human|real|talk|contact|whatsapp|email|call|reach|hire)\b/i, () => ["The real Lewa is one tap away.", wa("Message Lewa on WhatsApp")]],
-    [/\b(price|cost|budget|how much|rate|charge|pay)\b/i, () => ["It depends on what you need. Build your project in the section above and send it, or describe it on WhatsApp, and Lewa will reply with questions and a next step.", { link: "Build your project", href: "#build" }]],
-    [/\b(estimat\w*|xactimate|restoration|mitigation|mold|mould|fire|contents|claims?|adjusters?|insurance|docusketch|encircle|mica|mitigate|rebuild|sketch\w*)\b/i, () => ["Yes. Lewa is a multi-discipline estimator for the US restoration industry: rebuild, water mitigation, structural cleanup, mold remediation, fire and contents, working in Xactimate, MICA / Mitigate, Fire N Ice, Estimate US, Encircle and DocuSketch. Lewa also consults for restoration companies.", { link: "See an estimate come together", href: "#estimating" }]],
-    [/\b(ai|chatbot|bot|assistant|gpt|llm|automat\w*|machine)\b/i, () => ["AI engineering is one of Lewa’s software services: assistants that answer from a business’s own documents and data, document processing, and automations. You’re talking to a tiny scripted example of one."]],
-    [/\b(start|begin|process|how long|timeline|steps)\b/i, () => ["Projects run in five steps: discover, design, build, launch and improve. It starts with a message saying what you’re building and where it is today.", { link: "See the process", href: "#process" }]],
-    [/\b(web|website|site|wordpress|woocommerce|store|shop|ecommerce)\b/i, () => ["Lewa builds fast websites and web apps, from company sites and online stores to dashboards and internal tools, built for phones first."]],
-    [/\b(mobile|app|apps|ios|android|phone)\b/i, () => ["Lewa builds iOS and Android apps with login, payments, notifications and offline states handled, through to the app store releases."]],
-    [/\b(seo|google|search|rank\w*)\b/i, () => ["SEO is built in from the start: page speed, clean structure, sitemaps and structured data. On ODDWRIST that included an engineered XML sitemap and an SEO clean-up."]],
-    [/\b(work|portfolio|projects?|example|oddwrist|case|past)\b/i, () => ["One example is ODDWRIST, the luxury watch store at the top of this page. Every order sends its own confirmation, delivery thank-you and 24-hour follow-up automatically.", { link: "Visit oddwrist.com", href: "https://oddwrist.com" }]],
-    [/\b(where|based|location|lagos|nigeria|time|timezone)\b/i, () => [`Lewa is in Lagos, Nigeria, where it’s ${clockText} right now${diffText}.`]],
-    [/\b(build|do|offer|services?|make|skills?)\b/i, () => ["Two trades. Software: product development, web development, mobile apps, SEO and AI engineering. Restoration: multi-discipline estimating and consulting for US contractors. And software for restoration companies, where the two meet."]],
-    [/\b(hi|hello|hey|good (morning|afternoon|evening))\b/i, () => ["Hello. Ask what Lewa builds, about restoration estimates, or where Lewa is based."]]
-  ];
-  const fallback = () => ["I’m a scripted demo, so I only know a little. The real Lewa can answer that properly.", wa("Ask Lewa on WhatsApp")];
-  const SUGG = ["What do you build?", "Do you write estimates?", "Show me past work", "How does a project start?", "How much does it cost?", "Can I talk to Lewa?"];
-  $("sugg").innerHTML = SUGG.map((s) => `<button type="button">${s}</button>`).join("");
+  // Replies come from the content: comma-separated keywords (a trailing * matches any ending),
+  // the answer text ({time} and {diff} fill in Lagos time), and an optional link.
+  const keyRe = (keys) => new RegExp("\\b(?:" + keys.split(",").map((k) => k.trim()).filter(Boolean)
+    .map((k) => k.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*$/, "\\w*").replace(/\s+/g, "\\s+")).join("|") + ")\\b", "i");
+  const linkTo = (label, href) => label ? [{ link: label, href: href === "whatsapp" ? `https://wa.me/${WA}` : href }] : [];
+  const fill = (t) => t.replace(/\{time\}/g, () => clockText).replace(/\{diff\}/g, () => diffText);
+  const REPLIES = S.ask.replies.filter((r) => r.keys.trim()).map((r) => [keyRe(r.keys), () => [fill(r.text), ...linkTo(r.link, r.href)]]);
+  const fallback = () => [S.ask.fallback, ...linkTo(S.ask.fallback_link, "whatsapp")];
+  const SUGG = S.ask.suggestions;
+  SUGG.forEach((t) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; $("sugg").append(b); });
 
   const toBottom = () => { log.scrollTop = log.scrollHeight; };
   const say = (who, text) => {
@@ -551,7 +512,7 @@
   const greet = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     greet.disconnect();
-    botSay(["Hi, I’m a small demo of the kind of assistant Lewa builds. Ask me anything about Lewa’s work, or tap a question below."]);
+    botSay([S.ask.greeting]);
   }, { threshold: 0.5 });
   greet.observe(log);
 
@@ -566,7 +527,7 @@
     const pt = ink.getPointAtLength(len * f);
     const up = i % 2 === 1 || i === 4;
     const anchor = i === 0 ? "start" : i === 4 ? "end" : "middle";
-    return `<g class="rnode"><circle cx="${pt.x}" cy="${pt.y}" r="10"/><text x="${pt.x}" y="${pt.y + (up ? -26 : 46)}" text-anchor="${anchor}">${STEPS[i][0]}</text></g>`;
+    return `<g class="rnode"><circle cx="${pt.x}" cy="${pt.y}" r="10"/><text x="${pt.x}" y="${pt.y + (up ? -26 : 46)}" text-anchor="${anchor}">${h(STEPS[i][0])}</text></g>`;
   }).join("");
   const rnodes = [...nodesG.children];
   const stepBox = $("step-title").parentElement, stepBars = [...$("step-bars").children];
@@ -603,7 +564,7 @@
   document.fonts?.ready.then(fit);
   new ResizeObserver(fit).observe(mark.parentElement);
 
-  $("social").innerHTML = SOCIAL.filter(([, u]) => u).map(([n, u, h]) => `<li><a href="${u}" rel="me noopener" target="_blank">${n}<span class="handle">${h}</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>`).join("");
+  $("social").innerHTML = SOCIAL.filter(([, u]) => /^https?:\/\//.test(u)).map(([n, u, hd]) => `<li><a href="${h(u)}" rel="me noopener" target="_blank">${h(n)}<span class="handle">${h(hd)}</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>`).join("");
   $("share").addEventListener("click", async () => {
     const data = { title: "Dev. Lewa, software engineer", text: "Web, mobile, product, SEO and AI, from one engineer in Lagos.", url: "https://devlewa.online/" };
     try {

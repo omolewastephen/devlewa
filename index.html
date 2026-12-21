@@ -24,7 +24,7 @@
 <link rel="preload" href="assets/fonts/mona-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/work/oddwrist-mobile.webp" as="image">
 <link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=d78dd617">
 </head>
 <body>
 
@@ -152,7 +152,7 @@
 
 <main id="main">
 
-<!-- 1. The scroll moment: a phone rises showing the real oddwrist.com, the site scrolls as the story is told, a laptop joins it -->
+<!-- 1. The scroll moment: a phone rises showing a real site, the site scrolls as the story is told, a laptop joins it -->
 <section class="stage hero dark" id="top" aria-labelledby="hero-h">
   <div class="pin">
     <div class="hero-copy" id="hero-copy">
@@ -174,7 +174,7 @@
         <div class="island"></div>
         <div class="screen site-screen">
           <div class="sbar"><span>9:41</span><span class="sig"></span></div>
-          <div class="site"><img id="site-shot" src="assets/img/work/oddwrist-mobile.webp" alt="" width="390" height="1580" decoding="async"></div>
+          <div class="site"><img id="site-shot" src="assets/img/work/oddwrist-mobile.webp" alt="" width="780" height="3160" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -188,7 +188,7 @@
 
     <div class="finale" id="finale">
       <h2>One engineer. Every screen a store lives on.</h2>
-      <p class="fine">That’s the real <a href="https://oddwrist.com">oddwrist.com</a>, a luxury watch store I built, on a phone and a laptop.</p>
+      <p class="fine">That’s the real <a href="https://oddwrist.com" rel="noopener">oddwrist.com</a>, a luxury watch store I built, on a phone and a laptop.</p>
     </div>
   </div>
 </section>
@@ -303,6 +303,17 @@
           <label for="note">Anything else? <span>Optional</span></label>
           <textarea id="note" rows="3" maxlength="400" placeholder="A link, a deadline, who it’s for"></textarea>
         </div>
+        <div class="field-row" data-reveal>
+          <div class="field">
+            <label for="lead-name">Your name <span>Optional</span></label>
+            <input id="lead-name" type="text" maxlength="80" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="lead-contact">Email or phone <span>Optional</span></label>
+            <input id="lead-contact" type="text" maxlength="120" autocomplete="email">
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="lead-web">Leave this empty</label><input id="lead-web" type="text" tabindex="-1" autocomplete="off"></div>
       </form>
 
       <aside class="summary" aria-labelledby="sum-h">
@@ -381,7 +392,7 @@
         <div><dt><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg>Builds</dt><dd>Web and mobile apps, products, SEO and AI features</dd></div>
         <div><dt><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg>Estimates for</dt><dd>PuroClean of North Portland, Oregon: rebuild, water mitigation, structural cleanup, mold, fire and contents</dd></div>
         <div><dt><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>US hours</dt><dd>8 hours a day on US time</dd></div>
-        <div><dt><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Reach me</dt><dd><a href="https://wa.me/2349132223179">WhatsApp, +234 913 222 3179</a></dd></div>
+        <div><dt><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Reach me</dt><dd><a href="https://wa.me/2349132223179" rel="noopener">WhatsApp, +234 913 222 3179</a></dd></div>
       </dl>
     </div>
   </div>
@@ -427,7 +438,8 @@
 </footer>
 
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/thanks.js"></script>
+<script src="assets/js/content.js?v=fffc9106"></script>
+<script src="assets/js/main.js?v=75a4eed9"></script>
+<script src="assets/js/thanks.js?v=b7bff222"></script>
 </body>
 </html>

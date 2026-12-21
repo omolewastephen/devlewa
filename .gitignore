@@ -14,3 +14,6 @@ desktop.ini
 # Test pages and original uploads kept out of the live site
 _*.html
 assets/img/devlewa.jpg
+
+# Admin panel private data when run locally (leads, password, history)
+.data/

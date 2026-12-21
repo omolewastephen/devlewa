@@ -1,0 +1,103 @@
+<!-- Line drawings for the service cards -->
+<svg class="defs" aria-hidden="true" focusable="false">
+
+  <!-- Interface icons: Lucide (lucide.dev, ISC licence), one family, 24px grid, stroke set in CSS -->
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <!-- The logo mark: brackets and stand take the text colour; the tiles are the service colours -->
+  <symbol id="logo-mark" viewBox="0 0 124 88">
+    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 3 C10 3 9 7 9 13 V28 C9 33 7 35 3 36 C7 37 9 39 9 44 V59 C9 65 10 69 17 69"/>
+      <path d="M107 3 C114 3 115 7 115 13 V28 C115 33 117 35 121 36 C117 37 115 39 115 44 V59 C115 65 114 69 107 69"/>
+    </g>
+    <rect x="24" y="4" width="16" height="16" rx="3" fill="#ff9f0a"/><rect x="44" y="4" width="16" height="16" rx="3" fill="#2997ff"/>
+    <rect x="64" y="4" width="16" height="16" rx="3" fill="#30d158"/><rect x="84" y="4" width="16" height="16" rx="3" fill="#ffd60a"/>
+    <rect x="24" y="24" width="16" height="16" rx="3" fill="#2997ff"/><rect x="44" y="24" width="16" height="16" rx="3" fill="#30d158"/>
+    <rect x="64" y="24" width="16" height="16" rx="3" fill="#ffd60a"/><rect x="84" y="24" width="16" height="16" rx="3" fill="#bf5af2"/>
+    <rect x="24" y="44" width="36" height="20" rx="3" fill="#ff375f"/><rect x="64" y="44" width="36" height="20" rx="3" fill="#ff9f0a"/>
+    <path d="M55 68 H69 L71 77 H53 Z" fill="currentColor"/><rect x="41" y="77" width="42" height="7" rx="3.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="s-web" viewBox="0 0 330 232">
+    <rect x="1" y="1" width="318" height="218" rx="14" class="d-sheet"/>
+    <path d="M2 15 A13 13 0 0 1 15 2 H305 A13 13 0 0 1 318 15 V34 H2Z" class="d-raised"/>
+    <circle cx="20" cy="18" r="4" class="d-line"/><circle cx="34" cy="18" r="4" class="d-line"/><circle cx="48" cy="18" r="4" class="d-line"/>
+    <rect x="76" y="10" width="190" height="16" rx="8" class="d-page"/>
+    <rect x="22" y="54" width="168" height="14" rx="4" class="d-ink"/>
+    <rect x="22" y="76" width="128" height="8" rx="4" class="d-line"/>
+    <rect x="22" y="90" width="148" height="8" rx="4" class="d-line"/>
+    <rect x="22" y="110" width="72" height="22" rx="11" class="d-key"/>
+    <rect x="206" y="50" width="94" height="82" rx="10" class="d-raised"/>
+    <rect x="22" y="152" width="86" height="50" rx="10" class="d-raised"/>
+    <rect x="118" y="152" width="86" height="50" rx="10" class="d-raised"/>
+    <rect x="214" y="152" width="86" height="50" rx="10" class="d-raised"/>
+  </symbol>
+  <symbol id="s-seo" viewBox="0 0 330 182">
+    <rect x="1" y="1" width="318" height="168" rx="14" class="d-sheet"/>
+    <rect x="16" y="16" width="288" height="30" rx="15" class="d-page"/>
+    <circle cx="35" cy="31" r="6" class="d-glass"/><path d="M39.5 35.5 L45 41" class="d-glass"/>
+    <rect x="16" y="62" width="90" height="6" rx="3" class="d-line"/>
+    <rect x="16" y="74" width="210" height="12" rx="4" class="d-key"/>
+    <rect x="16" y="94" width="262" height="6" rx="3" class="d-line"/>
+    <rect x="16" y="106" width="226" height="6" rx="3" class="d-line"/>
+    <rect x="16" y="128" width="80" height="6" rx="3" class="d-line"/>
+    <rect x="16" y="140" width="180" height="10" rx="4" class="d-raised"/>
+  </symbol>
+  <symbol id="s-prod" viewBox="0 0 250 182">
+    <rect x="1" y="1" width="238" height="168" rx="14" class="d-sheet"/>
+    <rect x="14" y="14" width="90" height="10" rx="4" class="d-ink"/>
+    <rect x="14" y="36" width="62" height="122" rx="8" class="d-raised"/>
+    <rect x="89" y="36" width="62" height="122" rx="8" class="d-raised"/>
+    <rect x="164" y="36" width="62" height="122" rx="8" class="d-raised"/>
+    <rect x="20" y="44" width="50" height="24" rx="6" class="d-page"/>
+    <rect x="20" y="74" width="50" height="24" rx="6" class="d-page"/>
+    <rect x="95" y="44" width="50" height="24" rx="6" class="d-key"/>
+    <rect x="170" y="44" width="50" height="24" rx="6" class="d-page"/>
+    <path d="M182 56 l5 5 l10 -10" class="d-tick"/>
+  </symbol>
+  <symbol id="s-mob" viewBox="0 0 160 302">
+    <rect width="150" height="290" rx="30" class="d-body"/>
+    <rect x="7" y="7" width="136" height="276" rx="24" class="d-page"/>
+    <rect x="55" y="16" width="40" height="10" rx="5" class="d-body"/>
+    <rect x="18" y="42" width="70" height="10" rx="4" class="d-ink"/>
+    <rect x="18" y="62" width="114" height="78" rx="14" class="d-key"/>
+    <circle cx="30" cy="164" r="9" class="d-raised"/><rect x="46" y="158" width="70" height="6" rx="3" class="d-line"/>
+    <circle cx="30" cy="194" r="9" class="d-raised"/><rect x="46" y="188" width="70" height="6" rx="3" class="d-line"/>
+    <circle cx="30" cy="224" r="9" class="d-raised"/><rect x="46" y="218" width="70" height="6" rx="3" class="d-line"/>
+  </symbol>
+  <symbol id="s-est" viewBox="0 0 330 232">
+    <rect x="1" y="1" width="318" height="218" rx="14" class="d-sheet"/>
+    <path d="M22 22 H178 V196 H22 Z M98 22 V92 M98 124 V196 M98 124 H178" class="d-glass"/>
+    <rect x="30" y="140" width="60" height="48" rx="3" class="d-key" opacity=".35"/>
+    <rect x="196" y="26" width="104" height="10" rx="4" class="d-ink"/>
+    <rect x="196" y="50" width="104" height="8" rx="4" class="d-line"/>
+    <rect x="196" y="68" width="84" height="8" rx="4" class="d-line"/>
+    <rect x="196" y="86" width="96" height="8" rx="4" class="d-line"/>
+    <rect x="196" y="104" width="70" height="8" rx="4" class="d-line"/>
+    <rect x="196" y="164" width="104" height="30" rx="15" class="d-key"/>
+  </symbol>
+  <symbol id="s-ai" viewBox="0 0 340 182">
+    <rect x="1" y="1" width="328" height="168" rx="14" class="d-sheet"/>
+    <rect x="150" y="26" width="164" height="34" rx="17" class="d-key"/>
+    <rect x="16" y="76" width="232" height="54" rx="18" class="d-raised"/>
+    <rect x="32" y="92" width="170" height="7" rx="3.5" class="d-line"/>
+    <rect x="32" y="107" width="120" height="7" rx="3.5" class="d-line"/>
+    <rect x="16" y="140" width="64" height="20" rx="10" class="d-raised"/>
+  </symbol>
+</svg>

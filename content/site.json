@@ -1,0 +1,619 @@
+{
+    "meta": {
+        "title": "Dev. Lewa",
+        "description": "Dev. Lewa is a software engineer in Lagos building web, mobile, product, SEO and AI software, and a multi-discipline estimator for the US restoration industry: rebuild, water mitigation, structural cleanup, mold, fire and contents.",
+        "og_title": "Dev. Lewa, software engineer and restoration estimator",
+        "og_description": "Software that ships and restoration estimates that hold up, from one person.",
+        "og_image": "assets/img/og.jpg",
+        "og_image_alt": "Dev. Lewa: Software that ships. Estimates that hold. Portrait and devlewa.online.",
+        "twitter": "@official__lewa"
+    },
+    "contact": {
+        "whatsapp": "2349132223179",
+        "whatsapp_display": "+234 913 222 3179",
+        "email": "hello@devlewa.online",
+        "socials": [
+            {
+                "name": "GitHub",
+                "url": "https://github.com/omolewastephen",
+                "handle": "@omolewastephen"
+            },
+            {
+                "name": "LinkedIn",
+                "url": "",
+                "handle": ""
+            },
+            {
+                "name": "X",
+                "url": "https://x.com/official__lewa",
+                "handle": "@official__lewa"
+            },
+            {
+                "name": "Instagram",
+                "url": "https://www.instagram.com/official_lewa/",
+                "handle": "@official_lewa"
+            }
+        ]
+    },
+    "nav": {
+        "cta": "Start a project"
+    },
+    "hero": {
+        "title": "Software that ships. Estimates that *hold*.",
+        "sub": "I’m Lewa: a software engineer in Lagos, and a multi-discipline estimator for the US restoration industry. Two trades, one habit: get every detail down before anything gets built.",
+        "hint": "Scroll to see the work",
+        "phone_image": "assets/img/work/oddwrist-mobile.webp",
+        "laptop_image": "assets/img/work/oddwrist-desktop.webp",
+        "chapter_label": "built for oddwrist.com",
+        "chapters": [
+            {
+                "service": "web",
+                "title": "Web development",
+                "text": "A custom WordPress theme and core plugin for oddwrist.com, a luxury watch store, built for phones first."
+            },
+            {
+                "service": "product",
+                "title": "Product development",
+                "text": "Checkout with Paystack, and redesigned My Account and order-tracking pages, so buyers can follow their watch without asking."
+            },
+            {
+                "service": "ai",
+                "title": "Automation",
+                "text": "Order confirmation, delivery thank-you and a 24-hour follow-up email send themselves through Brevo. Nobody sends them by hand."
+            },
+            {
+                "service": "seo",
+                "title": "SEO",
+                "text": "An engineered XML sitemap and a full SEO clean-up, so search engines can read every watch in the store."
+            }
+        ],
+        "finale_title": "One engineer. Every screen a store lives on.",
+        "finale_text": "That’s the real [oddwrist.com](https://oddwrist.com), a luxury watch store I built, on a phone and a laptop."
+    },
+    "statement": {
+        "text": "I work in two trades that punish the same mistake: a missed detail. In software I build the whole thing, from the screen someone taps to the search result that brought them there. In restoration I sketch every room, log every reading and write every line item, so the estimate holds up when the adjuster reads it."
+    },
+    "estimating": {
+        "title": "Estimates that *hold up*.",
+        "sub": "Multi-discipline estimating for US restoration contractors, from the first sketch to the last line item.",
+        "steps": [
+            {
+                "title": "Sketch",
+                "text": "Every room measured and drawn: walls, openings and ceiling height. Quantities come from the sketch, not a guess.",
+                "tools": "DocuSketch, Xactimate sketch"
+            },
+            {
+                "title": "Document",
+                "text": "Photos, readings and notes for every affected area, tied to the room they came from.",
+                "tools": "Encircle, MICA / Mitigate"
+            },
+            {
+                "title": "Scope",
+                "text": "Every line item the job needs, nothing padded and nothing missed, priced in the platform the job calls for.",
+                "tools": "Xactimate, Fire N Ice, Estimate US"
+            },
+            {
+                "title": "Deliver",
+                "text": "A clean estimate with its sketch and photo report, ready for the adjuster or the homeowner.",
+                "tools": "Ready for review"
+            }
+        ],
+        "losses": [
+            {
+                "id": "water",
+                "name": "Water mitigation",
+                "items": [
+                    {
+                        "text": "Extract water from carpeted floor",
+                        "qty": "312 SF"
+                    },
+                    {
+                        "text": "Tear out wet drywall, 2′ flood cut",
+                        "qty": "64 LF"
+                    },
+                    {
+                        "text": "Remove wet carpet pad",
+                        "qty": "312 SF"
+                    },
+                    {
+                        "text": "Apply antimicrobial agent",
+                        "qty": "312 SF"
+                    },
+                    {
+                        "text": "Air movers, per 24 hours",
+                        "qty": "6 × 3 days"
+                    },
+                    {
+                        "text": "Dehumidifier, large, per 24 hours",
+                        "qty": "2 × 3 days"
+                    },
+                    {
+                        "text": "Moisture readings and monitoring",
+                        "qty": "3 days"
+                    }
+                ]
+            },
+            {
+                "id": "fire",
+                "name": "Fire",
+                "items": [
+                    {
+                        "text": "Remove charred drywall and insulation",
+                        "qty": "96 SF"
+                    },
+                    {
+                        "text": "Clean soot from walls and ceiling",
+                        "qty": "640 SF"
+                    },
+                    {
+                        "text": "Seal smoke-stained surfaces",
+                        "qty": "640 SF"
+                    },
+                    {
+                        "text": "Hydroxyl generator, per 24 hours",
+                        "qty": "2 × 3 days"
+                    },
+                    {
+                        "text": "Thermal fog deodorization",
+                        "qty": "1,760 CF"
+                    },
+                    {
+                        "text": "Clean and deodorize HVAC",
+                        "qty": "1 EA"
+                    },
+                    {
+                        "text": "Board up kitchen window",
+                        "qty": "1 EA"
+                    }
+                ]
+            },
+            {
+                "id": "mold",
+                "name": "Mold remediation",
+                "items": [
+                    {
+                        "text": "Containment: poly walls and zipper door",
+                        "qty": "1 EA"
+                    },
+                    {
+                        "text": "Negative air machine, per 24 hours",
+                        "qty": "1 × 4 days"
+                    },
+                    {
+                        "text": "Remove mold-affected drywall",
+                        "qty": "48 SF"
+                    },
+                    {
+                        "text": "HEPA vacuum all surfaces",
+                        "qty": "220 SF"
+                    },
+                    {
+                        "text": "Apply antimicrobial agent",
+                        "qty": "220 SF"
+                    },
+                    {
+                        "text": "Post-remediation clearance test",
+                        "qty": "1 EA"
+                    }
+                ]
+            },
+            {
+                "id": "cleanup",
+                "name": "Structural cleanup",
+                "items": [
+                    {
+                        "text": "Haul debris, per pickup load",
+                        "qty": "2 EA"
+                    },
+                    {
+                        "text": "Remove and bag loose debris",
+                        "qty": "8 HR"
+                    },
+                    {
+                        "text": "Clean structural framing",
+                        "qty": "420 SF"
+                    },
+                    {
+                        "text": "HEPA vacuum floors and walls",
+                        "qty": "720 SF"
+                    },
+                    {
+                        "text": "Sanitize surfaces",
+                        "qty": "720 SF"
+                    },
+                    {
+                        "text": "Dumpster, 20 yard",
+                        "qty": "1 EA"
+                    }
+                ]
+            },
+            {
+                "id": "contents",
+                "name": "Contents",
+                "items": [
+                    {
+                        "text": "Inventory and photograph contents",
+                        "qty": "3 rooms"
+                    },
+                    {
+                        "text": "Pack-out, medium box",
+                        "qty": "24 EA"
+                    },
+                    {
+                        "text": "Move furniture out to storage",
+                        "qty": "6 EA"
+                    },
+                    {
+                        "text": "Clean electronics",
+                        "qty": "3 EA"
+                    },
+                    {
+                        "text": "Storage vault, per month",
+                        "qty": "2 EA"
+                    },
+                    {
+                        "text": "Pack-back and reset",
+                        "qty": "3 rooms"
+                    }
+                ]
+            },
+            {
+                "id": "rebuild",
+                "name": "Rebuild",
+                "items": [
+                    {
+                        "text": "Hang, tape and finish drywall",
+                        "qty": "128 SF"
+                    },
+                    {
+                        "text": "Texture drywall to match",
+                        "qty": "128 SF"
+                    },
+                    {
+                        "text": "Paint walls, two coats",
+                        "qty": "860 SF"
+                    },
+                    {
+                        "text": "Base cabinets, install",
+                        "qty": "14 LF"
+                    },
+                    {
+                        "text": "Baseboard, install",
+                        "qty": "64 LF"
+                    },
+                    {
+                        "text": "Carpet and pad, install",
+                        "qty": "312 SF"
+                    },
+                    {
+                        "text": "Final cleaning, construction",
+                        "qty": "830 SF"
+                    }
+                ]
+            }
+        ]
+    },
+    "restoration": {
+        "title": "Six disciplines, one *estimator*.",
+        "lead": "Every loss a US restoration contractor writes, written by the same person, so the mitigation, cleanup and rebuild estimates agree with each other.",
+        "disciplines": [
+            {
+                "name": "Rebuild",
+                "text": "Putting the structure back: drywall, flooring, cabinets, paint and trim, scoped to match what was there."
+            },
+            {
+                "name": "Water mitigation",
+                "text": "Extraction, tear-out and drying equipment, backed by moisture readings and drying logs."
+            },
+            {
+                "name": "Structural cleanup",
+                "text": "Debris removal, cleaning and sanitising the structure after a loss."
+            },
+            {
+                "name": "Mold remediation",
+                "text": "Containment, HEPA filtration, removal and cleaning, scoped to the protocol."
+            },
+            {
+                "name": "Fire",
+                "text": "Soot and smoke cleaning, odour control and the work that follows a fire."
+            },
+            {
+                "name": "Contents",
+                "text": "Pack-out, cleaning, storage and inventory of everything that can be saved, and listing what can’t."
+            }
+        ],
+        "tools_title": "Software I estimate in",
+        "tools": [
+            "Xactimate",
+            "MICA / Mitigate",
+            "Fire N Ice",
+            "Estimate US",
+            "Encircle",
+            "DocuSketch",
+            "Sketching"
+        ],
+        "consult": "I also consult for restoration companies across the US on estimating, documentation and how a job moves from the first call to the final invoice."
+    },
+    "meet": {
+        "title": "Where the two *meet*.",
+        "lead": "I know restoration from the estimator’s chair, so software I build for restoration companies starts from how the work really runs.",
+        "cards": [
+            {
+                "service": "web",
+                "tag": "Web and SEO",
+                "title": "Get the call",
+                "text": "Websites and local SEO built so a homeowner searching at 2 a.m. for water damage help finds you."
+            },
+            {
+                "service": "mobile",
+                "tag": "Mobile apps",
+                "title": "Document the job",
+                "text": "Field apps for intake, photos, moisture readings and signatures, all kept with the job."
+            },
+            {
+                "service": "ai",
+                "tag": "AI engineering",
+                "title": "Draft the scope",
+                "text": "AI that turns field notes and photos into a first-draft scope for an estimator to check."
+            }
+        ],
+        "cta": "Talk about a restoration project"
+    },
+    "services": {
+        "title": "Six ways to work together.",
+        "sub": "Pick the ones you need with + and they’ll be waiting in your project below.",
+        "items": [
+            {
+                "id": "product",
+                "name": "Product development",
+                "text": "Turning an idea into a first version people can use, then making it better: scope, user flows, prototypes, the build and what comes after launch.",
+                "fit": "For founders with an idea, a spreadsheet or a half-built app.",
+                "phrase": "product development"
+            },
+            {
+                "id": "web",
+                "name": "Web development",
+                "text": "Fast websites and web apps, from company sites and online stores to dashboards and internal tools, built for phones first.",
+                "fit": "For businesses that sell, book or serve customers online.",
+                "phrase": "a web app or website"
+            },
+            {
+                "id": "mobile",
+                "name": "Mobile apps",
+                "text": "Apps for iOS and Android with login, payments, notifications and offline states handled, taken all the way through the app stores.",
+                "fit": "For products people use every day, away from a desk.",
+                "phrase": "a mobile app"
+            },
+            {
+                "id": "seo",
+                "name": "SEO",
+                "text": "SEO built in from the start: page speed, clean structure, sitemaps and structured data, so search engines read every page properly.",
+                "fit": "For sites that need visitors without paying for ads.",
+                "phrase": "SEO"
+            },
+            {
+                "id": "ai",
+                "name": "AI engineering",
+                "text": "Assistants that answer from your own documents and data, document processing, and automations wired into the tools you already use.",
+                "fit": "For teams answering the same questions every day.",
+                "phrase": "AI features"
+            },
+            {
+                "id": "est",
+                "name": "Restoration estimating",
+                "text": "Multi-discipline estimates for US restoration: rebuild, water mitigation, structural cleanup, mold remediation, fire and contents, plus consulting on how your team estimates.",
+                "fit": "For contractors and restoration companies across the US.",
+                "phrase": "a restoration estimate"
+            }
+        ]
+    },
+    "builder": {
+        "title": "Build your project.",
+        "lead": "Software or an estimate, three quick choices, then send it to me on WhatsApp. Nothing is sent until you press the button.",
+        "stages": [
+            {
+                "title": "Just an idea",
+                "small": "Nothing built yet"
+            },
+            {
+                "title": "Designs or a plan",
+                "small": "Sketches, screens or a brief"
+            },
+            {
+                "title": "A live product",
+                "small": "It exists and needs work"
+            },
+            {
+                "title": "A job to estimate",
+                "small": "A loss, a claim or a scope to review"
+            }
+        ],
+        "when": [
+            {
+                "title": "This month",
+                "small": "Ready to start"
+            },
+            {
+                "title": "In the next three months",
+                "small": "Planning ahead"
+            },
+            {
+                "title": "Just exploring",
+                "small": "Getting a feel for it"
+            }
+        ],
+        "greeting": "Hi Lewa, I found your site."
+    },
+    "ask": {
+        "title": "Ask my assistant.",
+        "lead": "A small, scripted example of the assistants I build for businesses. Theirs answer from the company’s own documents and data, at any hour. This one only knows about me.",
+        "fine": "Scripted demo. Nothing you type leaves this page.",
+        "name": "Lewa’s assistant",
+        "greeting": "Hi, I’m a small demo of the kind of assistant Lewa builds. Ask me anything about Lewa’s work, or tap a question below.",
+        "suggestions": [
+            "What do you build?",
+            "Do you write estimates?",
+            "Show me past work",
+            "How does a project start?",
+            "How much does it cost?",
+            "Can I talk to Lewa?"
+        ],
+        "replies": [
+            {
+                "keys": "human, real, talk, contact, whatsapp, email, call, reach, hire",
+                "text": "The real Lewa is one tap away.",
+                "link": "Message Lewa on WhatsApp",
+                "href": "whatsapp"
+            },
+            {
+                "keys": "price, cost, budget, how much, rate, charge, pay",
+                "text": "It depends on what you need. Build your project in the section above and send it, or describe it on WhatsApp, and Lewa will reply with questions and a next step.",
+                "link": "Build your project",
+                "href": "#build"
+            },
+            {
+                "keys": "estimat*, xactimate, restoration, mitigation, mold, mould, fire, contents, claim, claims, adjuster, adjusters, insurance, docusketch, encircle, mica, mitigate, rebuild, sketch*",
+                "text": "Yes. Lewa is a multi-discipline estimator for the US restoration industry: rebuild, water mitigation, structural cleanup, mold remediation, fire and contents, working in Xactimate, MICA / Mitigate, Fire N Ice, Estimate US, Encircle and DocuSketch. Lewa also consults for restoration companies.",
+                "link": "See an estimate come together",
+                "href": "#estimating"
+            },
+            {
+                "keys": "ai, chatbot, bot, assistant, gpt, llm, automat*, machine",
+                "text": "AI engineering is one of Lewa’s software services: assistants that answer from a business’s own documents and data, document processing, and automations. You’re talking to a tiny scripted example of one.",
+                "link": "",
+                "href": ""
+            },
+            {
+                "keys": "start, begin, process, how long, timeline, steps",
+                "text": "Projects run in five steps: discover, design, build, launch and improve. It starts with a message saying what you’re building and where it is today.",
+                "link": "See the process",
+                "href": "#process"
+            },
+            {
+                "keys": "web, website, site, wordpress, woocommerce, store, shop, ecommerce",
+                "text": "Lewa builds fast websites and web apps, from company sites and online stores to dashboards and internal tools, built for phones first.",
+                "link": "",
+                "href": ""
+            },
+            {
+                "keys": "mobile, app, apps, ios, android, phone",
+                "text": "Lewa builds iOS and Android apps with login, payments, notifications and offline states handled, through to the app store releases.",
+                "link": "",
+                "href": ""
+            },
+            {
+                "keys": "seo, google, search, rank*",
+                "text": "SEO is built in from the start: page speed, clean structure, sitemaps and structured data. On ODDWRIST that included an engineered XML sitemap and an SEO clean-up.",
+                "link": "",
+                "href": ""
+            },
+            {
+                "keys": "work, portfolio, project, projects, example, oddwrist, case, past",
+                "text": "One example is ODDWRIST, the luxury watch store at the top of this page. Every order sends its own confirmation, delivery thank-you and 24-hour follow-up automatically.",
+                "link": "Visit oddwrist.com",
+                "href": "https://oddwrist.com"
+            },
+            {
+                "keys": "where, based, location, lagos, nigeria, time, timezone",
+                "text": "Lewa is in Lagos, Nigeria, where it’s {time} right now{diff}.",
+                "link": "",
+                "href": ""
+            },
+            {
+                "keys": "build, do, offer, service, services, make, skill, skills",
+                "text": "Two trades. Software: product development, web development, mobile apps, SEO and AI engineering. Restoration: multi-discipline estimating and consulting for US contractors. And software for restoration companies, where the two meet.",
+                "link": "",
+                "href": ""
+            },
+            {
+                "keys": "hi, hello, hey, good morning, good afternoon, good evening",
+                "text": "Hello. Ask what Lewa builds, about restoration estimates, or where Lewa is based.",
+                "link": "",
+                "href": ""
+            }
+        ],
+        "fallback": "I’m a scripted demo, so I only know a little. The real Lewa can answer that properly.",
+        "fallback_link": "Ask Lewa on WhatsApp"
+    },
+    "process": {
+        "title": "How a software project runs.",
+        "steps": [
+            {
+                "title": "Discover",
+                "text": "We agree what problem the product solves, for whom, and what to build first."
+            },
+            {
+                "title": "Design",
+                "text": "Flows and screens you can click through before any code is written."
+            },
+            {
+                "title": "Build",
+                "text": "Working software in short rounds, with a preview you can try along the way."
+            },
+            {
+                "title": "Launch",
+                "text": "Release to the web or the app stores, with SEO and analytics checked."
+            },
+            {
+                "title": "Improve",
+                "text": "Fix, measure and add what real users ask for."
+            }
+        ]
+    },
+    "about": {
+        "title": "About.",
+        "photo": "assets/img/devlewa.webp",
+        "photo_alt": "Portrait of Dev. Lewa",
+        "lead": "I got hooked on the web in secondary school and have been writing code since 2011. I studied computer science from OND to BSc. School taught me the theory, and I taught myself to build. Today I do two jobs properly: I build software for founders and businesses, and I write restoration estimates for a US contractor, a full working day on US time.",
+        "note": "You brief me, and I do the work myself. No hand-offs.",
+        "facts": [
+            {
+                "icon": "pin",
+                "label": "Based in",
+                "value": "Lagos, Nigeria"
+            },
+            {
+                "icon": "code",
+                "label": "Writing code",
+                "value": "Since 2011, self-taught as a builder"
+            },
+            {
+                "icon": "cap",
+                "label": "Studied",
+                "value": "Computer science: BSc, Ahmadu Bello University (2025). HND, Federal Polytechnic Ilaro (2021). OND, The Polytechnic, Ibadan (2016)."
+            },
+            {
+                "icon": "laptop",
+                "label": "Builds",
+                "value": "Web and mobile apps, products, SEO and AI features"
+            },
+            {
+                "icon": "clipboard",
+                "label": "Estimates for",
+                "value": "PuroClean of North Portland, Oregon: rebuild, water mitigation, structural cleanup, mold, fire and contents"
+            },
+            {
+                "icon": "clock",
+                "label": "US hours",
+                "value": "8 hours a day on US time"
+            },
+            {
+                "icon": "chat",
+                "label": "Reach me",
+                "value": "[WhatsApp, +234 913 222 3179](whatsapp)"
+            }
+        ]
+    },
+    "close": {
+        "title": "Let’s build it.",
+        "lead": "Tell me what you’re building or what needs estimating. A sentence or two is enough, and I’ll reply with questions and a sensible first step.",
+        "whatsapp_label": "Message me on WhatsApp",
+        "share_label": "Share this site"
+    },
+    "thanks": {
+        "hint": "Grab a letter and throw it, or tap one to make it jump."
+    },
+    "footer": {
+        "text": "Dev. Lewa. Built by hand in Lagos."
+    }
+}
